@@ -53,7 +53,26 @@ python3 origin.py
 
 先备份当前 ATS 配置目录。安装前缀为 `/opt/ats` 时，默认配置目录通常是 `/opt/ats/etc/trafficserver`；请以 `/opt/ats/bin/traffic_layout` 的实际输出为准。
 
-将本目录 `config/records.yaml` 和 `config/remap.config` 复制到 ATS 配置目录。然后为实验准备至少 256 MB 的缓存存储空间，示例 `config/storage.yaml` 使用独立的实验目录。**不要把 storage.yaml 直接覆盖到已有生产节点，也不要在没有备份时修改现有缓存布局。**
+先定位配置目录：
+
+```bash
+/opt/ats/bin/traffic_layout
+```
+
+源码安装前缀为 `/opt/ats` 时，通常使用 `/opt/ats/etc/trafficserver`。在确认该路径后执行：
+
+```bash
+CFG=/opt/ats/etc/trafficserver
+sudo cp -a "$CFG" "${CFG}.backup.$(date +%Y%m%d%H%M%S)"
+sudo cp config/records.yaml "$CFG/records.yaml"
+sudo cp config/remap.config "$CFG/remap.config"
+sudo cp config/storage.yaml "$CFG/storage.yaml"
+sudo mkdir -p /tmp/opencdn-lab-cache
+```
+
+确认 ATS 运行用户对 `/tmp/opencdn-lab-cache` 有读写权限，再启动服务。不同安装方式的运行用户可能不同，先通过进程信息和服务脚本确认，勿盲目将目录权限设为 777。
+
+示例 `storage.yaml` 使用独立实验目录和 256 MB 空间。**不要把这些文件直接覆盖到已有生产节点，也不要在没有备份时修改现有缓存布局。**
 
 配置核心：
 - 监听端口：8080

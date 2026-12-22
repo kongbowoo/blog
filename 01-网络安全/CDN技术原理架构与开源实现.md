@@ -464,3 +464,8 @@ CDN 应当被理解为一个分布式内容交付系统，而不是简单的反�
 推荐以 Apache Traffic Server 为主要缓存研究对象，以 NGINX 为入口代理，以 PowerDNS 和 FRRouting 开展调度与路由实验，逐步建设 OpenCDN Lab。
 
 最终目标不是简单地把多个开源软件拼在一起，而是理解它们的职责边界、数据流、故障模式和性能瓶颈，并通过可重复的实验验证架构设计。
+
+
+## 12. Apache Traffic Server 源码研究与实验
+
+CDN 缓存引擎的源码学习与可运行实验已独立整理为 [OpenCDN Lab：Apache Traffic Server 源码研究与 CDN 实验知识库](OpenCDN-Lab/README.md)，包括 ATS 架构、缓存内部机制、源码阅读路线和单节点缓存实验。

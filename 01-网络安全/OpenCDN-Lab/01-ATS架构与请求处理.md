@@ -15,6 +15,10 @@ ATS 不是简单的“请求到来后开一个线程处理到底”的模型。�
 
 ![ATS 核心请求处理架构](images/ats-request-architecture.svg)
 
+*图 1：HTTP 状态机、缓存子系统、网络连接与异步 I/O 的概念关系。*
+
+![ATS 核心请求处理架构](images/ats-request-architecture.svg)
+
 | 层 | 主要职责 | 关注对象 |
 |---|---|---|
 | Network I/O | 接收客户端连接、收发数据 | NetProcessor、VConnection |

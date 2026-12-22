@@ -33,29 +33,15 @@ CDN 不只是缓存服务器的集合，而是由边缘数据平面、全局控�
 
 ### 2.2 典型逻辑架构
 
-    用户 / Client
-          |
-    DNS 调度 / Anycast / BGP
-          |
-     +----+-------------------+
-     |                        |
-    Edge POP A              Edge POP B
-    接入与 TLS               接入与 TLS
-    L4/L7 代理               L4/L7 代理
-    WAF / DDoS               WAF / DDoS
-    本地缓存                  本地缓存
-     |                        |
-     +-----------+------------+
-                 |
-          Regional Cache
-                 |
-           Origin Shield
-                 |
-           源站 / Origin
+![CDN 总体架构图：用户入口、边缘 POP、多级缓存、源站与控制平面](images/cdn-architecture.svg)
 
-    全局控制平面：域名、调度、节点、证书、策略、监控、日志
+*图 1：CDN 数据平面与控制平面的逻辑关系。*
 
 ### 2.3 一次典型访问流程
+
+![CDN 请求处理流程图：客户端、边缘节点、区域缓存与源站之间的交互](images/cdn-request-flow.svg)
+
+*图 2：缓存命中可在边缘直接返回；缓存未命中时逐级查询并按策略回源。*
 
 1. 客户端查询业务域名的 DNS 记录。
 2. DNS 调度系统根据来源网络、节点健康状态、网络质量和策略返回目标地址；或者由 Anycast 路由将流量引导到合适的 POP。
@@ -172,13 +158,7 @@ HTTP 缓存规范的主要依据是 [RFC 9111](https://www.rfc-editor.org/rfc/rf
 
 客户端到 CDN 边缘节点，以及 CDN 到源站，通常是两条独立连接：
 
-    Client
-      | TLS Connection A
-      v
-    CDN Edge
-      | TLS Connection B
-      v
-    Origin
+![CDN TLS 双连接示意图](images/cdn-tls-connections.svg)
 
 两段连接可以采用不同的证书、TLS 参数和连接策略。生产环境应明确回源是否强制 TLS、如何校验源站证书、如何防止源站被绕过，以及如何轮换证书和密钥。
 
@@ -303,59 +283,31 @@ WAF 主要处理应用层语义，Suricata 等网络检测引擎提供网络威�
 
 ## 5. CDN 典型部署场景
 
+![CDN 典型部署模式对比：单节点、多地域、多级缓存与 Anycast](images/cdn-deployment-patterns.svg)
+
+*图 4：四种常见部署形态。Anycast 的实际入口由 BGP 路由和网络拓扑决定，不保证一定是地理距离最近的节点。*
+
 ### 5.1 单节点 CDN
 
-    Client
-      |
-      v
-    CDN Node（NGINX / ATS、TLS、本地缓存）
-      |
-      v
-    Origin Server
-
-用途：学习缓存命中、缓存过期、回源、缓存键、TLS 终止和基础性能指标。
+适合学习缓存命中、缓存过期、回源、缓存键、TLS 终止和基础性能指标。
 
 ### 5.2 多地域边缘节点
 
-    DNS / GSLB
-       |
-       +------ Edge A（上海）
-       +------ Edge B（新加坡）
-       +------ Edge C（东京）
-                    |
-              Regional Cache
-                    |
-                  Origin
-
-用途：学习多地域节点部署、DNS 调度、健康检查、节点故障切换和区域缓存。
+适合学习多地域节点部署、DNS 调度、健康检查、节点故障切换和区域缓存。
 
 ### 5.3 多级缓存与 Origin Shield
 
-    Client -> Edge Cache -> Regional Cache -> Origin Shield -> Origin
-
-用途：减少重复回源、聚合多个边缘节点的请求、保护源站并降低跨区域带宽成本。
+通过 Edge、Regional Cache 和 Origin Shield 逐级聚合请求，减少重复回源、保护源站并降低跨区域带宽成本。
 
 ### 5.4 Anycast CDN
 
-多个地域的 POP 宣告相同服务 IP 前缀，由网络路由将用户流量送到某个 POP。Anycast 的实际流量入口由 BGP 路由和网络拓扑决定，不保证一定是地理距离最近的节点。需要考虑路由策略、上游网络、流量工程、故障撤路和连接状态。
+多个地域的 POP 宣告相同服务 IP 前缀，由网络路由将用户流量送到某个 POP。需要考虑路由策略、上游网络、流量工程、故障撤路和连接状态。
 
 ### 5.5 CDN 与 DDoS 防护融合
 
-    Internet
-       |
-    CDN Edge POP
-       |
-    接入与安全检测
-       |
-       +---- Cache Hit ----> 返回缓存
-       |
-       +---- Cache Miss ---> 回源风险控制
-                                  |
-                            Regional Cache
-                                  |
-                            Origin Shield
-                                  |
-                                Origin
+![CDN 与 DDoS 防护融合架构：边缘接入、安全检测、缓存命中与回源保护](images/cdn-ddos-security.svg)
+
+*图 5：安全检测覆盖边缘接入、缓存处理和回源链路。*
 
 安全检测不能只覆盖回源流量。即使缓存命中，攻击请求仍可能消耗边缘节点的连接、TLS、HTTP 解析、缓存查询和出口带宽资源。因此，接入层、缓存层和回源层都需要资源保护。
 

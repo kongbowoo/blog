@@ -19,6 +19,8 @@ tags: [CDN, Apache Traffic Server, ATS, HTTP缓存, 源码分析, 实验]
 
 > 版本提示：源码路径和内部实现可能随小版本变化。文档中的源码定位以 10.2.x 为研究基线；执行源码分析时应切换到对应 release tag，不要把 master 分支的实现直接当作 10.2.2 的事实。
 
+![ATS 请求处理与缓存子系统](images/ats-request-architecture.svg)
+
 ## 知识库结构
 
 | 模块 | 内容 | 状态 |

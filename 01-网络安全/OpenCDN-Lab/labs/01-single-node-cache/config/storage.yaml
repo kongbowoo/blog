@@ -1,0 +1,4 @@
+cache:
+  spans:
+    - path: /tmp/opencdn-lab-cache
+      size: 256M

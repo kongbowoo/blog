@@ -59,3 +59,11 @@
 - 技术文档建议包含：标题、概述、正文（带代码块语言标注）、参考链接。
 - 大体积文件（PDF、图片等）通过外链引用，存入仓库会显著增大克隆体积。
 - 引用仓库内其他文档时使用相对路径，保证在 GitHub/IDE 中均可跳转。
+
+## 自动沉淀的公开技术文章
+
+- [DPDK RSS 与 Flow Director：硬件分流原理与编程](./02-性能优化/DPDK-RSS与Flow-Director.md)
+- [MCP 协议架构与工具调用生命周期](./03-开发技术/MCP协议架构与工具调用.md)
+- [GitHub Actions 与 SSH 自动部署：原理与安全边界](./03-开发技术/GitHub-Actions与SSH自动部署.md)
+
+公开文章同步至 [John's Tech Lab 知识库](https://kongbowoo.github.io/knowledge/)。维护请遵循 [发布规范](./automation/PUBLISHING.md)、[文章模板](./automation/ARTICLE_TEMPLATE.md) 和 [已审核清单](./automation/published.json)。

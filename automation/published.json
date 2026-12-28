@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "articles": [
+    {
+      "id": "dpdk-rss-flow-director",
+      "path": "02-性能优化/DPDK-RSS与Flow-Director.md",
+      "sha256": "54c4a4fd6a3dd039ebaedba8be201ed0049ae404815c648ed0018a9f9b734b15",
+      "assets": [
+        {
+          "path": "02-性能优化/assets/dpdk-rss-flow-director.svg",
+          "sha256": "1ecb60901e5cf6aeb67cc5377583b99e3e93d0737b6613c4f2e211942da5ef3b"
+        }
+      ]
+    },
+    {
+      "id": "github-actions-ssh-deploy",
+      "path": "03-开发技术/GitHub-Actions与SSH自动部署.md",
+      "sha256": "0bf90c9585e00f1c867cfb442ede0c9382d60a23f116957a2fef7b02ea75a46d",
+      "assets": [
+        {
+          "path": "03-开发技术/assets/github-actions-ssh-deploy.svg",
+          "sha256": "e7a931abbe0f525a8afbae102c3c52a62f7336985f094c10d7a5fb428b584d64"
+        }
+      ]
+    },
+    {
+      "id": "mcp-architecture-tool-calling",
+      "path": "03-开发技术/MCP协议架构与工具调用.md",
+      "sha256": "d47ab39892b1812d0f02f84038b2648fa03f80d8970072f142b863cb277c7e07",
+      "assets": [
+        {
+          "path": "03-开发技术/assets/mcp-architecture-tool-calling.svg",
+          "sha256": "af9aee4452f18362d06326d8536c4a22e81ca8da79ee48cbc64ef51eb6058910"
+        }
+      ]
+    }
+  ]
+}

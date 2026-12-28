@@ -33,6 +33,28 @@
           "sha256": "af9aee4452f18362d06326d8536c4a22e81ca8da79ee48cbc64ef51eb6058910"
         }
       ]
+    },
+    {
+      "id": "dpdk-virtual-pmd-offline-test",
+      "path": "02-性能优化/DPDK虚拟PMD与离线功能验证.md",
+      "sha256": "c9de5f92ba508a1f7c87d578b8218af82758be11d4f072fdde7d467164e20c26",
+      "assets": [
+        {
+          "path": "02-性能优化/assets/dpdk-virtual-pmd-offline-test.svg",
+          "sha256": "b1565c1fe2af1762e3d4af73f8afecc14c6f2a5450022320d4dd7e25db363945"
+        }
+      ]
+    },
+    {
+      "id": "supabase-rls-device-sync",
+      "path": "03-开发技术/Supabase-RLS与跨设备同步.md",
+      "sha256": "05ecfbd5a5e33fb1aa0fed8b1d0fb6dc331e5b2fc70c37cb676b35c4f169598b",
+      "assets": [
+        {
+          "path": "03-开发技术/assets/supabase-rls-device-sync.svg",
+          "sha256": "326d22938d2b466cab4fab6cdb232b4bfe057305ef180c3f2cd3dc450af235e1"
+        }
+      ]
     }
   ]
 }

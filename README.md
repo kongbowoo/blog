@@ -66,4 +66,7 @@
 - [MCP 协议架构与工具调用生命周期](./03-开发技术/MCP协议架构与工具调用.md)
 - [GitHub Actions 与 SSH 自动部署：原理与安全边界](./03-开发技术/GitHub-Actions与SSH自动部署.md)
 
+- [DPDK 虚拟 PMD：不依赖物理网卡的离线功能验证](./02-性能优化/DPDK虚拟PMD与离线功能验证.md)
+- [Supabase RLS 与跨设备同步：身份隔离、并发冲突和删除一致性](./03-开发技术/Supabase-RLS与跨设备同步.md)
+
 公开文章同步至 [John's Tech Lab 知识库](https://kongbowoo.github.io/knowledge/)。维护请遵循 [发布规范](./automation/PUBLISHING.md)、[文章模板](./automation/ARTICLE_TEMPLATE.md) 和 [已审核清单](./automation/published.json)。

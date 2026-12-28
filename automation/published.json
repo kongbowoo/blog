@@ -55,6 +55,226 @@
           "sha256": "326d22938d2b466cab4fab6cdb232b4bfe057305ef180c3f2cd3dc450af235e1"
         }
       ]
+    },
+    {
+      "id": "python-typing-runtime-validation",
+      "path": "03-开发技术/Python类型注解与运行时验证.md",
+      "sha256": "e95d4272b2f09e9184eda5606485e1b0bc12d00f00a101b486b5ad04778085b0",
+      "assets": [
+        {
+          "path": "03-开发技术/assets/python-typing-runtime-validation.svg",
+          "sha256": "4d98ed3b82224d725653dc45eade05dd331546ebe11c6dfcc7161a5c709fe01e"
+        }
+      ]
+    },
+    {
+      "id": "python-decorators-async",
+      "path": "03-开发技术/Python装饰器原理与工程实践.md",
+      "sha256": "df32f0b7903391bca5fffab38f55688f0b6a19805f295c4203ff5b7850ae6a64",
+      "assets": [
+        {
+          "path": "03-开发技术/assets/python-decorators-async.svg",
+          "sha256": "49bed13e0396f1e457020b96094acf79338561934ec6950222d4e79c0425aae2"
+        }
+      ]
+    },
+    {
+      "id": "llm-prefill-decode-kv-cache",
+      "path": "04-学习资源/大模型推理Prefill与Decode及KV缓存.md",
+      "sha256": "116f0d88fcb55ba792d468d4b857ffffa173043bd4d3419e7750378d333f670e",
+      "assets": [
+        {
+          "path": "04-学习资源/assets/llm-prefill-decode-kv-cache.svg",
+          "sha256": "30305e9b8212ca2bec988cd935c142546aff09cf58e90081165b039cc159130c"
+        }
+      ]
+    },
+    {
+      "id": "lora-qlora-local-finetuning",
+      "path": "04-学习资源/LoRA与QLoRA本地微调原理.md",
+      "sha256": "449b8fa280516daafa91cf13333893278e9d164b4198f3308379a161dad901e7",
+      "assets": [
+        {
+          "path": "04-学习资源/assets/lora-qlora-local-finetuning.svg",
+          "sha256": "73a362cdab380960085b8e0f3a9745944fefd96f96230e9e012cd946e1b1db45"
+        }
+      ]
+    },
+    {
+      "id": "rag-retrieval-generation-evaluation",
+      "path": "04-学习资源/RAG知识检索增强生成与评估.md",
+      "sha256": "3953eb8c66350036aae22da0ee28830d825da817b5a15726eb366bce5fa1b9c9",
+      "assets": [
+        {
+          "path": "04-学习资源/assets/rag-retrieval-generation-evaluation.svg",
+          "sha256": "e5621c7ba5f0a5d9ba759e3dff2419ad7e4bb88265c7b67141e5e340702377ce"
+        }
+      ]
+    },
+    {
+      "id": "sft-supervised-fine-tuning",
+      "path": "04-学习资源/SFT监督微调原理与训练样本.md",
+      "sha256": "19225916cbcc980531a3da5f72b11a43ff15c96ab53a8a8b39ce20d87202a072",
+      "assets": [
+        {
+          "path": "04-学习资源/assets/sft-supervised-fine-tuning.svg",
+          "sha256": "299da9360674bb3b167ca32d5d51719c194fb1ea4658f1b64d375e50afec2b1c"
+        }
+      ]
+    },
+    {
+      "id": "llm-tool-calling-host",
+      "path": "03-开发技术/Tool-Calling模型与宿主执行机制.md",
+      "sha256": "b8ebff9226f5d2b9f0df88e2fe192820b8feedd46535f565abb27d22fd8ac483",
+      "assets": [
+        {
+          "path": "03-开发技术/assets/llm-tool-calling-host.svg",
+          "sha256": "61a7c445f11a18d779d4ad9661fc2de0a11a02323d87c46b543871f8368ae0c8"
+        }
+      ]
+    },
+    {
+      "id": "agent-runtime-state-machine",
+      "path": "03-开发技术/AI-Agent状态管理与任务生命周期.md",
+      "sha256": "a648366c2c095b357e6511798ceab5d57f955b79e3c4e51d1acf76d56d4335b4",
+      "assets": [
+        {
+          "path": "03-开发技术/assets/agent-runtime-state-machine.svg",
+          "sha256": "b7ea5fc821c2079ec781d79ea0d36013c1d647d6590a119771868294936fcb13"
+        }
+      ]
+    },
+    {
+      "id": "agent-runtime-authorization-guardrails",
+      "path": "01-网络安全/AI-Agent运行时安全与工具授权.md",
+      "sha256": "cbd93ff7ebaa7b1a25a852ddce3f5979f688822b958182d559f5f5e0efdc82b1",
+      "assets": [
+        {
+          "path": "01-网络安全/assets/agent-runtime-authorization-guardrails.svg",
+          "sha256": "80471bce6588c421b8f1db91a0cd9f432d3091814ee62abc35cf08b5ef739ca5"
+        }
+      ]
+    },
+    {
+      "id": "recursive-self-improvement-evaluation",
+      "path": "04-学习资源/RSI递归自我改进与评估闭环.md",
+      "sha256": "a2df8daf9d7eb50276873e6e2599c602884b912bc8118c214cdbb43d1930653d",
+      "assets": [
+        {
+          "path": "04-学习资源/assets/recursive-self-improvement-evaluation.svg",
+          "sha256": "9f063ad9a4f4bda32e1e9c2bf91af0ebe7845c418b40dd6f562034a14bd7b7ac"
+        }
+      ]
+    },
+    {
+      "id": "dpdk-numa-multiqueue",
+      "path": "02-性能优化/DPDK多核多队列与NUMA亲和性.md",
+      "sha256": "2c8d4eb0a957f992c4b01e85bf6927bb94696cd5e82611d92af2a9010e410ab8",
+      "assets": [
+        {
+          "path": "02-性能优化/assets/dpdk-numa-multiqueue.svg",
+          "sha256": "685207828c7bcfa8b7d92ccbf95f21a502ddca5805e212d68893581cd69306f7"
+        }
+      ]
+    },
+    {
+      "id": "dpdk-flow-state-ownership",
+      "path": "02-性能优化/DPDK双向会话与状态所有权.md",
+      "sha256": "c54cc648ebcd0e0b9459e6a54126245faacb889f0a60599aab43095f0ce11203",
+      "assets": [
+        {
+          "path": "02-性能优化/assets/dpdk-flow-state-ownership.svg",
+          "sha256": "e9ae5afda7cea95d6e9a0798f3b707cd94c8cae7c54b9d15d7d926191468c97f"
+        }
+      ]
+    },
+    {
+      "id": "ssh-host-user-authentication",
+      "path": "03-开发技术/SSH主机认证与用户认证.md",
+      "sha256": "cf588efaa4fdaae354b916defb293c022113ffeac609556b0c96b5ee60cb7e1d",
+      "assets": [
+        {
+          "path": "03-开发技术/assets/ssh-host-user-authentication.svg",
+          "sha256": "39bacb39a88dd0799a06623fb13087dda7cbabc9b10034f2b485a8455283e4ac"
+        }
+      ]
+    },
+    {
+      "id": "github-actions-reusable-workflow",
+      "path": "03-开发技术/GitHub-Actions可复用工作流与多项目部署.md",
+      "sha256": "3f8c99edb718d8b89335550c73eb417fe16d2479346ea22c7b33113c1e91afb8",
+      "assets": [
+        {
+          "path": "03-开发技术/assets/github-actions-reusable-workflow.svg",
+          "sha256": "20b2fc5f80bb3fdcdb65fc81d5fc71bb0245c9821a587ade9dd25eb37e3ee55b"
+        }
+      ]
+    },
+    {
+      "id": "supabase-auth-session-lifecycle",
+      "path": "03-开发技术/Supabase-Auth会话与认证生命周期.md",
+      "sha256": "fc5a64b9d4041458c8a66bb1cb9358f96dd62da6ca3ab18a3bfc790d4e0edf6a",
+      "assets": [
+        {
+          "path": "03-开发技术/assets/supabase-auth-session-lifecycle.svg",
+          "sha256": "6927fea02612564d7e16211a1972891509359ab4bf0e63d1f9ce7a570c0994cd"
+        }
+      ]
+    },
+    {
+      "id": "http-tls-quic-layering",
+      "path": "01-网络安全/HTTP与HTTPS及HTTP3协议分层.md",
+      "sha256": "a69d1fbcc56ef403258921c4871d772781212cd0c77bb4441df90166e1657ecf",
+      "assets": [
+        {
+          "path": "01-网络安全/assets/http-tls-quic-layering.svg",
+          "sha256": "351df3d1074f0eb478d8d475ba3d9edff6cd4ecf6c0a443ec5eb467229a5b2ed"
+        }
+      ]
+    },
+    {
+      "id": "svg-technical-diagram-layout",
+      "path": "03-开发技术/SVG技术图示排版与验证.md",
+      "sha256": "421f348322ec9b4a3bdf8a4b79cc8142ca711e5f85c81b2c7c948c0cf43219b8",
+      "assets": [
+        {
+          "path": "03-开发技术/assets/svg-technical-diagram-layout.svg",
+          "sha256": "275a2f35dccd4e6f84a1a13a7aeec40efc40d18c677f5443cb002566d98a8c41"
+        }
+      ]
+    },
+    {
+      "id": "local-knowledge-markdown-sqlite",
+      "path": "03-开发技术/本地知识库Markdown与SQLite检索.md",
+      "sha256": "27423bf5fba825020d2acf7efdab48b7f990f35f8bf9023395e40248a8f8952e",
+      "assets": [
+        {
+          "path": "03-开发技术/assets/local-knowledge-markdown-sqlite.svg",
+          "sha256": "7dd0829f8fe91eca9a35d8f4400c13f2afbb7b6dfb0ebf9190c667bc77d91f44"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-incremental-dedup",
+      "path": "03-开发技术/技术知识增量整理与发布质量门禁.md",
+      "sha256": "d97643f376af274e234325f2e259191840d20ea5c308eac7f9fb7e32f8e51811",
+      "assets": [
+        {
+          "path": "03-开发技术/assets/knowledge-incremental-dedup.svg",
+          "sha256": "101702fdac181cf70dc0394ee941371d4972ee9ec942af00086e22b3d4322e79"
+        }
+      ]
+    },
+    {
+      "id": "bgp-control-data-plane",
+      "path": "01-网络安全/BGP路由控制平面与数据转发平面.md",
+      "sha256": "367d19980d4540fe245956f6f508d5aa77191cd6db640b040490ce7ee48bb510",
+      "assets": [
+        {
+          "path": "01-网络安全/assets/bgp-control-data-plane.svg",
+          "sha256": "65164ed39daffd6b67b12b3af22236eefdb2043de9449fe6b5ae2b5156f0f599"
+        }
+      ]
     }
   ]
 }

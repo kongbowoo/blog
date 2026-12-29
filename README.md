@@ -20,6 +20,7 @@
 | 文档 | 说明 |
 | ---- | ---- |
 | [DDoS 攻击防御原理](./01-网络安全/DDoS攻击防御原理.md) | HTTP 慢速连接、DNS 放大反射、DNS 缓存投毒、HTTP GET 攻击的原理与防御思路 |
+| [大模型和 Agent 安全控制原理分析](./01-网络安全/大模型和Agent安全控制原理分析.md) | SFT、RLHF、安全分类器、Agent Guardrails、MCP 工具调用安全与执行隔离 |
 | [DDoS 防御性能优化小结](./02-性能优化/DDoS防御性能优化小结.md) | DDoS 防御产品报文处理场景的性能优化实战（归档于性能优化分类） |
 | [scapy 学习笔记](./01-网络安全/scapy学习笔记.md) | Scapy 报文构造库的安装与基础用法（发送 ICMP、解析响应） |
 | [Windows10 子系统安装 KaliLinux](./01-网络安全/Windows10子系统安装KaliLinux.md) | 通过 WSL 在 Windows 10 中安装 Kali Linux 的步骤与限制 |

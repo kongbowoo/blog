@@ -1,7 +1,7 @@
 # GitHub Actions 与现代应用自动化部署实战教程
 
-> 更新：2026-12-29（北京时间）  
-> 状态：正文初版；独立 SVG 插图将在风格确认后补充。  
+> 更新：2026-12-30（北京时间）  
+> 插图：9 张独立 SVG 原理图。  
 > 适用对象：熟悉 Git、Linux 基础操作，希望建立可测试、可追踪、可回滚交付体系的软件开发者与网络安全工程师。  
 > 本文区分通用部署模型、历史容器方案与当前采用的小型 ECS 原生制品部署实践。配置与命令示例使用占位符或独立实验应用，不包含真实服务器地址、凭证或生产配置。
 
@@ -15,6 +15,8 @@ GitHub Actions 是 GitHub 提供的事件驱动自动化平台。它不负责长
 
 现代部署并不等于必须使用 Docker 或 Kubernetes。核心是**构建与运行分离、明确版本、验证后交付、可审计、可回滚**。
 
+![CI/CD 总体架构](./images/github-actions/ci-cd.svg)
+
 | 模式 | 制品 | 生产端工作 | 适用场景 |
 | --- | --- | --- | --- |
 | 手动上传/源码部署 | 源码 | 编译、安装、启动 | 临时原型，不适合频繁发布 |
@@ -27,6 +29,8 @@ GitHub Actions 是 GitHub 提供的事件驱动自动化平台。它不负责长
 部署决策应先考虑资源、运行依赖、持久化数据、网络可达性与安全约束，而不是追逐技术栈。
 
 ## 2. Actions 的执行模型
+
+第 1 节总体架构展示了 Workflow、CI Job 与发布 Job 的依赖关系，各 Job 由独立 Runner 执行。
 
 | 概念 | 含义 |
 | --- | --- |
@@ -93,6 +97,8 @@ GitHub-hosted Runner 连接 ECS 的 SSH 必须有经过授权的网络通路；�
 
 ### 3.1 GitHub Pages：纯前端与静态网站
 
+![静态网站发布](./images/github-actions/pages.svg)
+
 以已有 Vite 应用为例，在 Settings → Pages 将 Source 设置为 GitHub Actions。若为项目站点，按实际项目路径配置 Vite base，例如 /your-repo/；使用自定义域名则按实际入口配置。SPA 路由还需处理直接刷新路径的 404 问题。
 
 ~~~yaml
@@ -139,6 +145,8 @@ jobs:
 ### 3.2 原生二进制部署：SSH + systemd
 
 适用于 Go/C/C++ 服务。先在同架构、兼容系统环境的 Runner 编译，运行测试，再发布应用包。ECS 无需安装编译器和完整开发环境。Go 采用 CGO/SQLite 时尤其要检查 libc、链接器以及运行库兼容性；不能把“Go 二进制”简单等同于无依赖静态程序。
+
+![原生应用制品部署](./images/github-actions/native-deploy.svg)
 
 制品由 commit SHA 标识，包含可执行文件、必要资源与 SHA-256 校验清单。发布端校验归档路径、文件数量/大小、类型、版本和摘要，禁止接受任意脚本、宿主机路径及权限声明。
 
@@ -236,6 +244,8 @@ jobs:
 
 ### 3.3 Docker + Registry 或 SSH 归档
 
+![容器镜像发布](./images/github-actions/container.svg)
+
 容器方式把应用和运行依赖封装为镜像。CI 构建、扫描、测试并发布指定版本，ECS 用 Docker Compose 运行。选择镜像分发方式：
 
 - Registry（GHCR、ACR、Harbor 等）：适合镜像多、频繁发布。推送后记录 digest，生产拉取精确 digest；私有镜像需只读访问凭证。
@@ -296,15 +306,21 @@ volumes:
 
 OIDC 是一种身份联邦机制。Runner 向 GitHub 请求证明工作流身份的 JWT，云平台按 issuer、audience、subject 等声明校验后，颁发限时凭证。云厂商 SDK/API 使用这些凭证调用受限发布操作，避免长期 AccessKey。
 
+![OIDC 云平台身份联邦时序](./images/github-actions/oidc.svg)
+
 工作流在需要 OIDC 的 Job 设置 id-token: write；对应云平台上还要建立信任策略与最小权限角色，仅允许可信仓库、分支或 Environment。这个权限本身不是登录服务器或调用任意云资源的授权。对于阿里云应根据实际 RAM OIDC、STS、ECS/云助手能力验证具体集成，不假设 OIDC 能直接替代 SSH。
 
 ### 3.5 Kubernetes GitOps
+
+![GitOps 发布架构](./images/github-actions/gitops.svg)
 
 应用仓的 CI 构建并发布镜像，然后提交经过评审的部署配置（例如 Kubernetes YAML/Helm values 中的镜像 digest），而不是直接授予所有 CI 工作流生产集群管理员权限。Argo CD / Flux 读取 Git 声明并将目标状态对齐到集群。此前版本可通过回退 Git 配置恢复，但持久数据仍需独立恢复策略。对于资源有限的单台 ECS，原生进程或 Compose 即可，无需为 GitOps 引入 Kubernetes。
 
 ## 4. SSH 自动登录：认证、连接、安全执行
 
 GitHub Actions 的 SSH 不是 GitHub 长期连接服务器，而是某个 Job 启动后，Runner 上的 ssh 客户端与 ECS 上的 sshd 建立连接，任务完成后断开。
+
+![SSH 认证与受限命令时序](./images/github-actions/ssh.svg)
 
 1. 握手与密钥交换协商共享会话密钥，客户端核对预先信任的主机公钥（known_hosts），服务端通过主机密钥签名证明身份。
 2. 用户认证：Runner 用专用 Ed25519 私钥对包含会话标识的认证数据签名，sshd 用 authorized_keys 中的公钥校验；私钥本身不会发给服务端。
@@ -416,6 +432,8 @@ unit 和 current 链接必须由可信管理员控制，不允许运行账号或
 
 在实际的小规格 ECS 上，PCAP Analyzer 经历了从项目仓内 Docker Compose/SSH 部署到集中控制仓、原生二进制制品的演进；TrafficGuard Lite 则采用按项目打包的 C/Python 应用发布模式。核心思路是构建仍在云端 Runner，ECS 只运行必要的应用和服务。以下为经仓库工作流核对的抽象架构，不披露私有仓库代码、具体主机、证书或密钥。
 
+![统一 ECS 部署控制平面](./images/github-actions/hub.svg)
+
 ### 5.1 双通道且三类身份
 
 | 身份 | 允许行为 | 不允许行为 |
@@ -456,6 +474,8 @@ Lite 只代表轻量化测试部署，不等于 DPDK 生产级直路数据面能
 
 ## 6. 发布事务与失败回滚
 
+![受控发布与回滚流程](./images/github-actions/rollback.svg)
+
 发布脚本的职责不是简单地执行 git pull 或 restart，而是一个可控的事务：
 
 1. 获取项目锁、检查服务器容量、检查制品格式和摘要、确认目标 release。
@@ -495,6 +515,8 @@ CodeQL 或 Semgrep 可用于静态分析；Dependabot / OSV-Scanner 用于依赖
 建议对外公开文章只保留抽象架构、示例变量名、匿名化接口和合成输出，运维细节及用户抓包等数据留在受控环境。
 
 ## 8. ChatGPT / AI Agent 如何参与？
+
+第 5 节控制平面架构展示了人工与 AI Agent 经独立授权进入只读运维通道的方式；申请生产变更时，仍须经过发布身份与门禁。
 
 AI Agent 可承担代码生成、测试结果解读、修复建议、批准任务的调用、部署结果分析。它不是默认具有 SSH 权限的管理员。合理边界是通过具备身份认证、有限操作、参数类型校验及审计的 GitHub API 或专用运维连接器调用既定工作流，并将退出状态、日志、当前 release 提供给 Agent。
 

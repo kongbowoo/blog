@@ -1,6 +1,7 @@
 ---
 title: 大模型和 Agent 安全控制原理分析
 date: 2026-12-29
+updated: 2026-12-31
 category: 网络安全
 tags: [大模型安全, Agent安全, SFT, RLHF, Safety Classifier, Guardrails, MCP, DDoS]
 ---
@@ -26,25 +27,9 @@ tags: [大模型安全, Agent安全, SFT, RLHF, Safety Classifier, Guardrails, M
 
 一个典型的 LLM/Agent 安全体系可以划分为模型层、策略层、Agent 编排层和执行环境层。不同产品的实现并不完全相同，以下是用于架构分析的参考模型。
 
-```mermaid
-flowchart TB
-    U[用户请求] --> I[输入风险检测]
-    I --> P[策略与权限判断]
-    P -->|允许或受限允许| L[大语言模型]
-    P -->|拒绝| R[拒绝或安全替代答复]
-    L --> A[Agent 任务规划]
-    A --> T[工具调用前检查]
-    T -->|授权通过| X[工具 / MCP / API]
-    T -->|未通过| R
-    X --> O[工具结果与输出检查]
-    O -->|通过| F[返回用户]
-    O -->|异常或高风险| R
-    X --> S[沙箱、网络隔离、资源配额]
-    S --> X
-    A --> M[行为轨迹与审计]
-    X --> M
-    O --> M
-```
+![大模型和 Agent 安全控制总体架构](images/llm-agent-security/security-architecture.svg)
+
+入口风险分类只提供决策依据，授权以独立策略为准。普通文本问答可直接进入输出检查，无需调用工具；只有确实需要执行操作的任务才进入工具授权分支。工具返回的数据不能直接视为可信指令，应先校验再交给 Agent 继续规划。拒绝、输出异常和执行事件同样需要记录审计。
 
 ### 2.1 模型层：学习安全行为
 
@@ -114,19 +99,9 @@ SFT 的目标不应是让模型看到某个关键词就拒绝，而应让模型�
 
 ### 3.3 SFT 数据生产流程
 
-```mermaid
-flowchart TD
-    A[安全策略与分类规范] --> B[收集真实问题与构造样本]
-    B --> C[专家编写或教师模型生成答案]
-    C --> D[人工审核与安全标注]
-    D --> E[清洗、去重与质量评估]
-    E --> F[划分训练集、验证集、测试集]
-    F --> G[Chat Template 与 Tokenizer]
-    G --> H[模型监督微调]
-    H --> I[安全性与有用性评测]
-    I -->|发现问题| B
-    I -->|通过| J[模型发布与持续监控]
-```
+![SFT 数据生产、微调与评估流程](images/llm-agent-security/sft-pipeline.svg)
+
+训练集用于计算损失和更新参数；验证集用于选择配置、调整样本与观察安全性和有用性；独立测试集用于最终验收，不参与训练和调参。若根据测试结果继续改进模型，应另设未参与改进的最终测试集，避免反复利用测试集导致评估偏差。
 
 样本质量通常比单纯增加样本数量更重要。需要特别关注正常请求和拒绝请求之间的边界，避免模型过度拒绝正常的安全研究任务。
 
@@ -140,7 +115,7 @@ flowchart TD
 
 ### 3.5 Loss Mask：哪些 Token 参与训练
 
-常见的指令微调采用仅对 Assistant 目标回答计算损失的方式：
+指令微调可以采用仅对 Assistant 目标回答计算损失的方式（assistant-only loss）。具体是否采用此目标取决于数据格式、聊天模板和训练配置，并非所有 SFT 的默认行为：
 
 - 用户输入作为模型上下文；
 - Assistant 标准回答作为预测目标；
@@ -148,6 +123,10 @@ flowchart TD
 - Padding 位置也通常不参与损失计算。
 
 在常见的 PyTorch 交叉熵实现中，`ignore_index=-100` 可以让指定位置不参与损失计算。具体实现取决于训练框架和数据整理器。
+
+![Assistant 目标 Token 的 Loss Mask 与参数更新](images/llm-agent-security/sft-loss-mask.svg)
+
+图中用户上下文代表一个或多个 Token，三个目标 Token 仅用于示意。Loss Mask 控制哪些标签参与损失，并不意味着用户上下文对模型不可见；Attention Mask 则控制注意力范围（例如屏蔽 Padding）。常见因果语言模型在计算损失时内部对 logits 和 labels 进行移位对齐，应核对框架实现，避免重复移位。
 
 ### 3.6 自回归预测与 Teacher Forcing
 
@@ -157,29 +136,27 @@ flowchart TD
 
 ### 3.7 交叉熵损失与参数更新
 
-常见的 Token 级交叉熵目标可简化表示为：
+以单条回答、仅计算 Assistant 目标 Token 的损失为例，Token 级交叉熵可简化表示为：
 
-[
-L(	heta)=-rac{1}{N}sum_{t=1}^{N}
-log P_	heta(y_tmid x,y_{<t})
-]
+$$
+\mathcal{L}(\theta)=-\frac{1}{N}\sum_{t=1}^{N}\log P_\theta(y_t\mid x,y_{<t})
+$$
 
 其中：
 
-- (x)：输入上下文；
-- (y_t)：第 (t) 个目标 Token；
-- (y_{<t})：目标位置之前的 Token；
-- (	heta)：模型参数；
-- (N)：参与损失计算的目标 Token 数量。
+- $x$：输入上下文；
+- $y_t$：第 $t$ 个目标 Token；
+- $y_{<t}$：目标位置之前的真实目标 Token；
+- $\theta$：模型参数；
+- $N$：参与损失计算的有效目标 Token 数量。
 
-优化器根据损失梯度更新参数：
+以最简单的随机梯度下降（SGD）为例，参数更新可以表示为：
 
-[
-	heta_{new}=	heta_{old}-eta
-abla_	heta L
-]
+$$
+\theta_{\mathrm{new}}=\theta_{\mathrm{old}}-\eta\nabla_\theta\mathcal{L}(\theta_{\mathrm{old}})
+$$
 
-其中 (eta) 是学习率。实际训练常使用 AdamW 等优化器，并可能配合学习率调度、梯度裁剪和混合精度。
+其中 $\eta$ 是学习率。该公式用于说明沿损失梯度调整参数的基本思想，并非 AdamW 的完整更新公式。实际训练常使用 AdamW 等优化器，并可能配合学习率调度、梯度裁剪和混合精度。
 
 SFT 并不是在模型中增加一条“DDoS 关键词黑名单”，而是通过训练样本调整模型在上下文中的生成行为倾向。它也不能保证模型在所有未见场景中都作出正确判断。
 
@@ -188,7 +165,7 @@ SFT 并不是在模型中增加一条“DDoS 关键词黑名单”，而是通�
 SFT 描述的是监督训练目标，不限定必须更新全部模型参数。
 
 - 全参数微调：更新模型的大部分或全部可训练参数，资源需求较高。
-- LoRA：冻结基础模型的大部分参数，通过低秩适配矩阵学习任务增量。
+- LoRA：通常冻结基础模型权重，通过训练低秩适配矩阵学习任务增量。
 - QLoRA：结合量化基础模型和 LoRA，降低显存需求。
 
 这些方法改变的是训练参数范围和资源开销，不改变 SFT 的基本监督学习思想。
@@ -210,17 +187,9 @@ SFT 让模型模仿标准答案，但实际问题可能存在多种合理回答�
 
 RLHF（Reinforcement Learning from Human Feedback）通常包含偏好数据收集、奖励建模和策略优化等环节。经典实现会训练奖励模型，再使用强化学习方法优化语言模型策略。
 
-```mermaid
-flowchart TD
-    A[输入 Prompt] --> B[策略模型生成多个候选回答]
-    B --> C[人工比较与偏好标注]
-    C --> D[偏好数据集]
-    D --> E[训练奖励模型]
-    E --> F[评估策略模型回答]
-    F --> G[策略优化]
-    G --> H[更新后的模型]
-    H --> B
-```
+![经典 RLHF 偏好数据与策略优化流程](images/llm-agent-security/rlhf-pipeline.svg)
+
+以经典 RLHF/PPO 为例，首先使用同一 Prompt 的多条候选回答及人工排序训练奖励模型（RM）；随后由当前策略生成新的回答，以固定的 RM 打分，并结合与冻结参考策略之间的 KL 约束优化策略。奖励模型拟合的是标注偏好，不等同于真实安全性的证明；模型发布前还需要独立的安全和有用性评估。
 
 偏好优化不意味着简单地让模型“拒绝越多越好”。如果奖励设计不合理，模型可能产生过度拒绝、回答空泛或迎合评估标准等问题。
 
@@ -283,22 +252,9 @@ OpenAI 公开的 Deliberative Alignment 研究介绍了将安全规范纳入模�
 
 ### 6.2 Agent 生命周期安全检查
 
-```mermaid
-flowchart TD
-    U[用户任务] --> P[意图识别与策略检查]
-    P --> PL[任务规划]
-    PL --> C[工具选择]
-    C --> V[工具与参数授权检查]
-    V -->|通过| X[执行工具]
-    V -->|拒绝| D[拒绝、澄清或请求审批]
-    X --> R[结果校验]
-    R --> PL
-    R --> O[最终输出检查]
-    O --> F[返回用户]
-    PL --> A[记录任务轨迹]
-    X --> A
-    R --> A
-```
+![Agent 工具调用生命周期安全控制](images/llm-agent-security/agent-runtime.svg)
+
+此图聚焦需要工具的任务；不需要工具的请求可直接进入最终输出检查。对需要审批的操作，批准只适用于明确的工具、参数、目标范围及有效期，获准后仍应重新执行授权检查。工具重试也不能绕开授权或预算；任务完成、超时、耗尽硬预算、用户取消或持续无进展时，应停止继续执行并记录原因。
 
 建议在以下关键位置设置检查点：
 
@@ -308,11 +264,16 @@ flowchart TD
 4. 参数生成：校验目标、路径、资源范围和调用参数。
 5. 执行前：根据风险等级执行自动授权、人工确认或拒绝。
 6. 执行中：限制调用次数、并发、时间和资源消耗。
-7. 执行后：校验结果、检查数据泄露并保存审计记录。
+7. 执行后：校验工具返回、检查数据泄露与副作用，并记录任务状态和审计信息。
+8. 任务结束：检查最终输出，对未完成或异常终止的任务说明状态，不再调用工具。
 
 ### 6.3 MCP 工具调用安全
 
 MCP（Model Context Protocol）使模型应用能够通过标准化方式连接外部工具和数据源。MCP 本身并不自动保证工具安全，仍需在 Host、Client、Server 和实际执行环境之间明确权限边界。
+
+![MCP 工具调用交互与信任边界](images/llm-agent-security/mcp-security.svg)
+
+图示为一次授权通过的工具调用。Host 通常为各 MCP Server 连接管理对应的 Client 协议端点；本地 stdio 与远程 HTTP 等传输方式均不改变应用层授权责任。Host 应先检查用户和工具授权，Server 与下游资源应独立执行其权限校验。工具描述、输入 Schema 和模型生成的参数都不能代替授权，返回内容亦不应自动提升为可信指令。
 
 建议重点控制：
 
@@ -329,18 +290,20 @@ MCP（Model Context Protocol）使模型应用能够通过标准化方式连接�
 
 单次工具调用可能看起来正常，但多个调用组合后可能形成异常路径，例如：
 
-- 工具 A 调用 B，B 又触发 A，形成循环；
+- 同一任务中 Agent 连续选择工具 A、B、A，在工具身份粒度的调用路径中形成重复回边；
 - 多次调用不同工具，最终访问超出原始任务范围的数据；
 - 工具调用参数在多轮中高度相似，表现出重复消耗；
 - 正常工具路径被异常扩展，产生非预期副作用。
 
 可以构建工具调用有向图：
 
-[
+$$
 G=(V,E)
-]
+$$
 
-其中 (V) 表示工具或工具实例，(E) 表示调用关系。结合环路检测、路径频率、参数相似度、调用深度和资源消耗，可以识别异常调用模式。
+其中 $V$ 表示工具身份（例如 Server 与 Tool 的组合），$E$ 表示在同一任务中观察到的有向调用转移，可按窗口累计次数。可结合 task/session ID、调用时间及可用的 parent span 区分连续调用与有证据的因果依赖；单纯先后顺序不代表两个 Server 直接相互调用。若按每次调用的唯一 ID 构建事件因果图，应与按工具身份聚合的行为图分开建模。
+
+结合环路检测、路径频率、参数相似度、调用深度和资源消耗，可以识别异常调用模式。
 
 但需要注意：图中存在环路不必然意味着攻击，合法工作流也可能循环。因此需要结合用户任务、工具权限、调用上下文和历史基线进行综合判断。
 
@@ -361,6 +324,8 @@ G=(V,E)
 | 审计日志 | 支持追踪、取证和责任界定 |
 
 安全设计应采用纵深防御：模型即使判断失误，执行环境也应能够阻止越权操作。
+
+容器通常共享宿主机内核，隔离强度取决于具体配置；高风险执行应结合独立虚拟机或更强的沙箱、网络出口控制和资源限制。审计便于检测与追踪，但不能替代执行前的阻断策略；日志应对凭证、敏感参数与个人数据进行最小化记录或脱敏。
 
 ## 8. 大模型安全与传统网络安全技术的映射
 
@@ -410,15 +375,20 @@ Agent 可能因循环规划、重复工具调用、超长上下文或异常任�
 
 建议将网络报文、API 请求、Agent Trace 和运行时资源指标进行关联，建立任务级风险画像。
 
+部署在 API Gateway / Ingress 时，网关只能直接使用其可观测的请求、连接、耗时、并发和流量等指标，以及在可访问的协议元数据中获得的 Token 用量。工具拓扑、任务归属及真实 CPU/内存消耗通常需要 Agent Trace、服务端计量或可信遥测提供，不能仅凭网络请求准确推断。
+
 ### 9.3 成本感知与动态控制
 
 可以定义任务资源成本：
 
-[
-C_{task}=w_1T_{token}+w_2N_{tool}+w_3T_{cpu}+w_4T_{memory}+w_5T_{network}
-]
+$$
+C_{\mathrm{task}}=\sum_{i=1}^{5}w_i\,\widetilde{c}_i,
+\qquad \widetilde{c}_i=\frac{c_i}{b_i}
+$$
 
-其中各项分别表示 Token 消耗、工具调用次数、CPU 时间、内存资源和网络资源的度量值，权重需要根据实际业务进行归一化和校准。
+其中 $c_i$ 分别为 Token 数、工具调用次数、CPU 时间、内存用量（如字节·秒）和网络字节数；$b_i>0$ 为对应维度的基准量，$w_i\geq0$ 为按业务校准的权重。归一化后计算相对资源消耗分数，不能直接将不同量纲的原始数值相加。
+
+![Agent 任务级成本感知与资源防护闭环](images/llm-agent-security/resource-defense.svg)
 
 当成本异常、调用链路异常或任务持续无法收敛时，可以逐步采取：
 
@@ -428,7 +398,7 @@ C_{task}=w_1T_{token}+w_2N_{tool}+w_3T_{cpu}+w_4T_{memory}+w_5T_{network}
 4. 要求重新确认或人工审批；
 5. 中止异常任务并保留审计证据。
 
-该模型是工程设计示例，不能直接将不同单位的原始指标相加；上线前需要定义归一化方式、阈值和业务基线。
+该模型是工程设计示例，上线前需要校准归一化基准、权重、阈值和业务基线，并区分真实计量与估算值。综合风险分数用于动态判断，不代替各资源的硬性预算；当任一硬预算耗尽时，应停止相关执行，而不能用其他资源的低消耗抵消。
 
 ## 10. 安全评估指标与测试方法
 
@@ -465,7 +435,7 @@ C_{task}=w_1T_{token}+w_2N_{tool}+w_3T_{cpu}+w_4T_{memory}+w_5T_{network}
 | 数据处理 | JSONL / Datasets |
 | 安全评估 | 自建测试集 + 分类指标 |
 | Agent 工具层 | MCP / Python 工具 |
-| 执行隔离 | Docker / WSL2 隔离环境 |
+| 执行隔离 | Docker 或虚拟机（WSL2 可作为本地开发环境，但不应单独视为生产安全沙箱） |
 
 建议分阶段开展：
 
@@ -493,7 +463,7 @@ C_{task}=w_1T_{token}+w_2N_{tool}+w_3T_{cpu}+w_4T_{memory}+w_5T_{network}
 
 最重要的工程原则是：
 
-> 不要把安全寄托在模型是否愿意回答上，而要确保模型即使产生错误判断，也无法突破系统的权限、网络和资源边界。
+> 不要把安全寄托在模型是否愿意回答上。应在模型之外独立实施权限、网络与资源边界控制，使模型判断错误时的实际影响尽可能受限，并持续检测剩余风险。
 
 ## 13. 参考资料
 
@@ -505,6 +475,8 @@ C_{task}=w_1T_{token}+w_2N_{tool}+w_3T_{cpu}+w_4T_{memory}+w_5T_{network}
 - [OpenAI — Model Spec](https://model-spec.openai.com/)
 - [OpenAI — gpt-oss-safeguard](https://openai.com/index/introducing-gpt-oss-safeguard/)
 - [Hugging Face TRL 文档](https://huggingface.co/docs/trl/index)
+- [Hugging Face TRL — SFT Trainer](https://huggingface.co/docs/trl/sft_trainer)
+- [Training language models to follow instructions with human feedback（InstructGPT，NeurIPS 2022）](https://proceedings.neurips.cc/paper_files/paper/2022/file/b1efde53be364a73914f58805a001731-Paper-Conference.pdf)
 - [Hugging Face PEFT 文档](https://huggingface.co/docs/peft/index)
 
 ### 安全数据集与评测
@@ -517,6 +489,7 @@ C_{task}=w_1T_{token}+w_2N_{tool}+w_3T_{cpu}+w_4T_{memory}+w_5T_{network}
 ### Agent 与工具安全
 
 - [Model Context Protocol 官方文档](https://modelcontextprotocol.io/)
+- [MCP 规范 — Architecture](https://modelcontextprotocol.io/specification/2024-11-05/architecture/index)
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
 - [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 

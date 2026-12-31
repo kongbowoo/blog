@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 436" width="960" height="436" role="img" aria-labelledby="resource-defense-title resource-defense-desc" id="resource-defense-root"><title id="resource-defense-title">Agent 资源消耗防护闭环</title><desc id="resource-defense-desc">任务级指标采集后进行归一化与归因，结合硬预算、动态基线和调用路径识别风险；执行限额、审批或终止控制，持续反馈并记录。</desc><defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #resource-defense-root { font-family: Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif; color: #26364b; }
+      #resource-defense-root .diagram-container { width:100%; overflow-x:auto; }
+      #resource-defense-root .diagram-container { overflow-x:visible; }</style><marker id="resource-defense-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/></marker><marker id="resource-defense-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#3567a4"/></marker></defs><rect width="960" height="436" fill="#fafafa"/>
+<path d="M 240 114 L 280 114" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#resource-defense-gray)"/>
+<path d="M 480 114 L 520 114" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#resource-defense-gray)"/>
+<path d="M 712 114 L 752 114" fill="none" stroke="#3567a4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#resource-defense-blue)"/>
+<path d="M 836 168 L 836 264" fill="none" stroke="#3567a4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#resource-defense-blue)"/>
+<path d="M 712 306 L 480 306" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#resource-defense-gray)"/>
+<path d="M 750 348 L 750 376 Q 750 384 742 384 L 148 384 Q 140 384 140 376 L 140 168" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#resource-defense-gray)"/>
+<path d="M 352.5 412 H 382.5" stroke="#64748b" stroke-width="1.7" fill="none" marker-end="url(#resource-defense-gray)"/>
+<path d="M 499.5 412 H 529.5" stroke="#64748b" stroke-width="1.7" stroke-dasharray="6 5" fill="none" marker-end="url(#resource-defense-gray)"/>
+<rect class="node" x="40" y="60" width="200" height="108" rx="8" fill="#fafafa" stroke="#64748b" stroke-width="1.4"/>
+<text x="140.0" y="85.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">可观测指标</text>
+<text x="140.0" y="106.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">Token / 调用次数</text>
+<text x="140.0" y="125.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">CPU / 内存 / 并发</text>
+<text x="140.0" y="144.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">耗时 / 调用路径</text>
+<rect class="node" x="280" y="60" width="200" height="108" rx="8" fill="#fafafa" stroke="#64748b" stroke-width="1.4"/>
+<text x="380.0" y="95.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">任务关联与归一化</text>
+<text x="380.0" y="116.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">按 task / session</text>
+<text x="380.0" y="135.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">计算成本与消耗趋势</text>
+<rect class="node" x="520" y="60" width="192" height="108" rx="8" fill="#e8f0fa" stroke="#3567a4" stroke-width="2"/>
+<text x="616.0" y="95.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">风险与预算判断</text>
+<text x="616.0" y="116.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">硬预算 / 业务基线</text>
+<text x="616.0" y="135.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">环路与参数相似度</text>
+<rect class="node" x="752" y="60" width="168" height="108" rx="8" fill="#e8f0fa" stroke="#3567a4" stroke-width="2"/>
+<text x="836.0" y="85.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">动态控制</text>
+<text x="836.0" y="106.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">正常：受控放行</text>
+<text x="836.0" y="125.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">异常：限额 / 审批</text>
+<text x="836.0" y="144.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">超限：中止</text>
+<rect class="node" x="712" y="264" width="208" height="84" rx="8" fill="#fafafa" stroke="#64748b" stroke-width="1.4"/>
+<text x="816.0" y="287.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">执行层反馈</text>
+<text x="816.0" y="308.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">实际时延、资源消耗</text>
+<text x="816.0" y="327.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">任务进展与终止状态</text>
+<rect class="node" x="280" y="264" width="200" height="84" rx="8" fill="#fafafa" stroke="#64748b" stroke-width="1.4"/>
+<text x="380.0" y="287.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">审计与复盘</text>
+<text x="380.0" y="308.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">决策、计量、证据</text>
+<text x="380.0" y="327.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">校准基线与阈值</text>
+<rect x="564.00" y="277" width="64.00" height="18" rx="2" fill="#fafafa"/>
+<text x="596" y="286" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="500" fill="#52647a" text-anchor="middle" dominant-baseline="middle">执行结果</text>
+<rect x="378.00" y="355" width="134.00" height="18" rx="2" fill="#fafafa"/>
+<text x="445" y="364" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="500" fill="#52647a" text-anchor="middle" dominant-baseline="middle">持续采集与闭环调整</text>
+<text x="394.5" y="412" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" fill="#52647a" text-anchor="start" dominant-baseline="middle">数据与控制</text>
+<text x="541.5" y="412" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" fill="#52647a" text-anchor="start" dominant-baseline="middle">持续反馈</text></svg>

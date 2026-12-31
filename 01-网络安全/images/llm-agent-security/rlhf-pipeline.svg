@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 464" width="960" height="464" role="img" aria-labelledby="rlhf-pipeline-title rlhf-pipeline-desc" id="rlhf-pipeline-root"><title id="rlhf-pipeline-title">经典 RLHF 偏好优化</title><desc id="rlhf-pipeline-desc">收集同一问题的候选回答并由人工排序，训练奖励模型；策略优化阶段对采样回答打分，使用 PPO 等方法及参考策略约束更新当前策略。</desc><defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #rlhf-pipeline-root { font-family: Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif; color: #26364b; }
+      #rlhf-pipeline-root .diagram-container { width:100%; overflow-x:auto; }
+      #rlhf-pipeline-root .diagram-container { overflow-x:visible; }</style><marker id="rlhf-pipeline-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/></marker><marker id="rlhf-pipeline-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#3567a4"/></marker></defs><rect width="960" height="464" fill="#fafafa"/>
+<rect x="28" y="24" width="904" height="164" rx="8" fill="#f0f4f8" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="43" y="44" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="600" fill="#52647a" text-anchor="start" dominant-baseline="middle">偏好数据与奖励建模</text>
+<rect x="28" y="224" width="904" height="188" rx="8" fill="#f0f4f8" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="43" y="244" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="600" fill="#52647a" text-anchor="start" dominant-baseline="middle">策略优化（PPO 示例）</text>
+<path d="M 240 118 L 272 118" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#rlhf-pipeline-gray)"/>
+<path d="M 464 118 L 496 118" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#rlhf-pipeline-gray)"/>
+<path d="M 688 118 L 720 118" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#rlhf-pipeline-gray)"/>
+<path d="M 240 316 L 272 316" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#rlhf-pipeline-gray)"/>
+<path d="M 464 316 L 496 316" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#rlhf-pipeline-gray)"/>
+<path d="M 688 316 L 720 316" fill="none" stroke="#3567a4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#rlhf-pipeline-blue)"/>
+<path d="M 208 160 L 208 272" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#rlhf-pipeline-gray)"/>
+<path d="M 816 160 L 816 200 Q 816 208 808 208 L 600 208 Q 592 208 592 216 L 592 272" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#rlhf-pipeline-gray)"/>
+<path d="M 816 360 L 816 388 Q 816 396 808 396 L 152 396 Q 144 396 144 388 L 144 360" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#rlhf-pipeline-gray)"/>
+<path d="M 324.5 440 H 354.5" stroke="#64748b" stroke-width="1.7" fill="none" marker-end="url(#rlhf-pipeline-gray)"/>
+<path d="M 527.5 440 H 557.5" stroke="#64748b" stroke-width="1.7" stroke-dasharray="6 5" fill="none" marker-end="url(#rlhf-pipeline-gray)"/>
+<rect class="node" x="48" y="76" width="192" height="84" rx="8" fill="#fafafa" stroke="#64748b" stroke-width="1.4"/>
+<text x="144.0" y="108.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">初始策略与问题</text>
+<text x="144.0" y="129.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">通常由 SFT 初始化</text>
+<rect class="node" x="272" y="76" width="192" height="84" rx="8" fill="#fafafa" stroke="#64748b" stroke-width="1.4"/>
+<text x="368.0" y="108.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">生成候选回答</text>
+<text x="368.0" y="129.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">同一 Prompt 多回答</text>
+<rect class="node" x="496" y="76" width="192" height="84" rx="8" fill="#fafafa" stroke="#64748b" stroke-width="1.4"/>
+<text x="592.0" y="108.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">人工偏好标注</text>
+<text x="592.0" y="129.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">排序 / 偏好对</text>
+<rect class="node" x="720" y="76" width="192" height="84" rx="8" fill="#e8f0fa" stroke="#3567a4" stroke-width="2"/>
+<text x="816.0" y="108.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">训练奖励模型</text>
+<text x="816.0" y="129.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">偏好数据集 → RM</text>
+<rect class="node" x="48" y="272" width="192" height="88" rx="8" fill="#fafafa" stroke="#64748b" stroke-width="1.4"/>
+<text x="144.0" y="306.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">当前策略模型</text>
+<text x="144.0" y="327.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">输入训练 Prompt</text>
+<rect class="node" x="272" y="272" width="192" height="88" rx="8" fill="#fafafa" stroke="#64748b" stroke-width="1.4"/>
+<text x="368.0" y="306.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">采样策略回答</text>
+<text x="368.0" y="327.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">rollout</text>
+<rect class="node" x="496" y="272" width="192" height="88" rx="8" fill="#fafafa" stroke="#64748b" stroke-width="1.4"/>
+<text x="592.0" y="297.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">奖励与约束</text>
+<text x="592.0" y="318.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">固定 RM 评分</text>
+<text x="592.0" y="337.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">冻结参考策略 / KL</text>
+<rect class="node" x="720" y="272" width="192" height="88" rx="8" fill="#e8f0fa" stroke="#3567a4" stroke-width="2"/>
+<text x="816.0" y="297.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">策略优化</text>
+<text x="816.0" y="318.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">PPO 等方法</text>
+<text x="816.0" y="337.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">更新策略参数</text>
+<rect x="229.00" y="199" width="50.00" height="18" rx="2" fill="#fafafa"/>
+<text x="254" y="208" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="500" fill="#52647a" text-anchor="middle" dominant-baseline="middle">初始化</text>
+<rect x="672.77" y="180" width="62.46" height="18" rx="2" fill="#fafafa"/>
+<text x="704" y="189" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="500" fill="#52647a" text-anchor="middle" dominant-baseline="middle">固定 RM</text>
+<rect x="406.00" y="368" width="148.00" height="18" rx="2" fill="#fafafa"/>
+<text x="480" y="377" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="500" fill="#52647a" text-anchor="middle" dominant-baseline="middle">更新后的策略继续采样</text>
+<text x="366.5" y="440" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" fill="#52647a" text-anchor="start" dominant-baseline="middle">训练数据 / 评分</text>
+<text x="569.5" y="440" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" fill="#52647a" text-anchor="start" dominant-baseline="middle">迭代反馈</text></svg>

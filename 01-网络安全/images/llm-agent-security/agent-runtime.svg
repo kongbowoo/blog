@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 496" width="960" height="496" role="img" aria-labelledby="agent-runtime-title agent-runtime-desc" id="agent-runtime-root"><title id="agent-runtime-title">Agent 生命周期安全检查</title><desc id="agent-runtime-desc">入口任务经过策略检查和规划，工具调用授权未通过则拒绝、澄清或请求审批；获准后受限执行并验证结果，仅在预算与目标允许时继续规划，否则完成输出检查或安全终止，记录全过程。</desc><defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #agent-runtime-root { font-family: Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif; color: #26364b; }
+      #agent-runtime-root .diagram-container { width:100%; overflow-x:auto; }
+      #agent-runtime-root .diagram-container { overflow-x:visible; }</style><marker id="agent-runtime-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/></marker><marker id="agent-runtime-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#3567a4"/></marker></defs><rect width="960" height="496" fill="#fafafa"/>
+<path d="M 224 100 L 272 100" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#agent-runtime-gray)"/>
+<path d="M 448 100 L 488 100" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#agent-runtime-gray)"/>
+<path d="M 696 100 L 744 100" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#agent-runtime-gray)"/>
+<path d="M 592 156 L 592 228" fill="none" stroke="#3567a4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#agent-runtime-blue)"/>
+<path d="M 496 272 L 448 272" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#agent-runtime-gray)"/>
+<path d="M 272 272 L 216 272" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#agent-runtime-gray)"/>
+<path d="M 128 218 L 128 192 Q 128 184 136 184 L 352 184 Q 360 184 360 176 L 360 144" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#agent-runtime-gray)"/>
+<path d="M 128 326 L 128 368" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#agent-runtime-gray)"/>
+<rect class="node" x="40" y="56" width="184" height="88" rx="8" fill="#fafafa" stroke="#64748b" stroke-width="1.4"/>
+<text x="132.0" y="90.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">任务入口</text>
+<text x="132.0" y="111.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">意图、身份与风险</text>
+<rect class="node" x="272" y="56" width="176" height="88" rx="8" fill="#fafafa" stroke="#64748b" stroke-width="1.4"/>
+<text x="360.0" y="90.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">规划与工具选择</text>
+<text x="360.0" y="111.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">检查计划与范围</text>
+<path class="node" d="M 592 44.0 L 696.0 100 L 592 156.0 L 488.0 100 Z" fill="#e8f0fa" stroke="#3567a4" stroke-width="1.8"/>
+<text x="592" y="91" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">授权通过？</text>
+<text x="592" y="113" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">参数 / 范围 / 预算</text>
+<rect class="node" x="744" y="56" width="176" height="88" rx="8" fill="#fafafa" stroke="#64748b" stroke-width="1.4"/>
+<text x="832.0" y="81.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">拒绝 / 待审批</text>
+<text x="832.0" y="102.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">澄清或安全替代</text>
+<text x="832.0" y="121.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">批准后重新校验</text>
+<rect class="node" x="496" y="228" width="192" height="88" rx="8" fill="#e8f0fa" stroke="#3567a4" stroke-width="2"/>
+<text x="592.0" y="253.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">受控执行工具</text>
+<text x="592.0" y="274.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">最小权限 / 隔离</text>
+<text x="592.0" y="293.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">限时、限频、限资源</text>
+<rect class="node" x="272" y="228" width="176" height="88" rx="8" fill="#fafafa" stroke="#64748b" stroke-width="1.4"/>
+<text x="360.0" y="262.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">结果校验</text>
+<text x="360.0" y="283.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">不可信内容 / 副作用</text>
+<path class="node" d="M 128 218.0 L 216.0 272 L 128 326.0 L 40.0 272 Z" fill="#fafafa" stroke="#64748b" stroke-width="1.8"/>
+<text x="128" y="263" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">继续任务？</text>
+<text x="128" y="285" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">预算与进展</text>
+<rect class="node" x="40" y="368" width="208" height="84" rx="8" fill="#fafafa" stroke="#64748b" stroke-width="1.4"/>
+<text x="144.0" y="391.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">最终输出检查</text>
+<text x="144.0" y="412.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">完成则返回结果</text>
+<text x="144.0" y="431.0" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">异常 / 超预算则停止</text>
+<rect class="node" x="320" y="368" width="600" height="84" rx="8" fill="#fafafa" stroke="#64748b" stroke-width="1.4"/>
+<text x="620.0" y="400.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600" fill="#26364b" text-anchor="middle" dominant-baseline="middle">全过程任务轨迹与审计</text>
+<text x="620.0" y="421.5" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">计划 · 授权 · 工具参数摘要 · 结果 · 终止原因</text>
+<text x="720" y="80" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#52647a" text-anchor="middle" dominant-baseline="middle">否</text>
+<rect x="609.00" y="183" width="22.00" height="18" rx="2" fill="#fafafa"/>
+<text x="620" y="192" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="500" fill="#3567a4" text-anchor="middle" dominant-baseline="middle">是</text>
+<rect x="186.00" y="159" width="92.00" height="18" rx="2" fill="#fafafa"/>
+<text x="232" y="168" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="500" fill="#52647a" text-anchor="middle" dominant-baseline="middle">是：再次规划</text>
+<rect x="145.00" y="339" width="22.00" height="18" rx="2" fill="#fafafa"/>
+<text x="156" y="348" font-family="Geist, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="500" fill="#52647a" text-anchor="middle" dominant-baseline="middle">否</text></svg>
